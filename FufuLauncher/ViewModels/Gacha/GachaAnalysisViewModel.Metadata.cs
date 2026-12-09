@@ -220,6 +220,8 @@ public partial class GachaAnalysisViewModel
         {
             foreach (var item in items)
             {
+                if (string.IsNullOrEmpty(item.Name)) continue;
+
                 ScrapedMetadata match = null;
                 if (metaDict.TryGetValue(item.Name, out var exactMatch))
                 {
